@@ -8,7 +8,7 @@ datasource db {
 }
 
 model User {
-  id            String    @id @default(cuid())
+  id            Int       @id @default(autoincrement())
   phoneNumber   String    @unique @map("phone_number")
   name          String?
   passwordHash  String?   @map("password_hash")
@@ -23,8 +23,8 @@ model User {
 }
 
 model AuthEvent {
-  id          String   @id @default(cuid())
-  userId      String?  @map("user_id")
+  id          Int      @id @default(autoincrement())
+  userId      Int?     @map("user_id")
   maskedPhone String   @map("masked_phone")
   type        String
   ip          String?

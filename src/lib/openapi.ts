@@ -240,8 +240,8 @@ export const openApiSpec = {
                       description: "آیا همین الآن حساب ساخته شد",
                     },
                     userId: {
-                      type: "string",
-                      description: "شناسه کاربر",
+                      type: "integer",
+                      description: "شناسه عددی کاربر",
                     },
                   },
                   required: ["hasPassword", "isNewUser", "userId"],
@@ -304,8 +304,8 @@ export const openApiSpec = {
                       description: "همیشه true بعد از ورود با رمز",
                     },
                     userId: {
-                      type: "string",
-                      description: "شناسه کاربر",
+                      type: "integer",
+                      description: "شناسه عددی کاربر",
                     },
                   },
                   required: ["hasPassword", "userId"],

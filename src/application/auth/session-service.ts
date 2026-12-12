@@ -5,7 +5,7 @@ import { ensureRedisConnected } from "@/infrastructure/redis/client";
 import { redisKeys } from "@/infrastructure/redis/keys";
 
 type CreateSessionInput = {
-  userId: string;
+  userId: number;
   ip?: string;
   userAgent?: string;
 };
@@ -65,7 +65,7 @@ export async function getSession(sessionId: string = ""): Promise<SessionRecord 
 
 export async function destroySession(
   sessionId: string = "",
-  userId: string = "",
+  userId: number = 0,
 ): Promise<void> {
   const redis = await ensureRedisConnected();
   const pipeline = redis.pipeline();
@@ -79,7 +79,7 @@ export async function destroySession(
 
 /** Why: password reset must invalidate other sessions while keeping the current one. */
 export async function invalidateOtherSessions(
-  userId: string = "",
+  userId: number = 0,
   keepSessionId: string = "",
 ): Promise<void> {
   const redis = await ensureRedisConnected();

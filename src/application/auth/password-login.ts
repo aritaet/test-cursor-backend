@@ -24,7 +24,7 @@ type PasswordLoginInput = {
 
 type PasswordLoginResult = {
   sessionId: string;
-  userId: string;
+  userId: number;
   hasPassword: boolean;
 };
 

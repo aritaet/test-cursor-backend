@@ -14,7 +14,7 @@ export type AuthEventType =
   | "SESSION_CREATED";
 
 export type SessionRecord = {
-  userId: string;
+  userId: number;
   createdAt: string;
   lastSeenAt: string;
   ip?: string;

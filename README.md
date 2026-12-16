@@ -26,6 +26,21 @@ npm run dev
 | POST | `/api/auth/password/set` | تنظیم رمز برای اولین بار |
 | POST | `/api/auth/password/reset` | بازنشانی رمز (فراموشی) |
 
+## Wallet
+
+شارژ کیف‌پول با زرین‌پال. موجودی آخرین `available_balance_after` همان تیم است. تا وقتی `ZARINPAL_SANDBOX=true` باشد درخواست، تأیید، StartPay و برگشت همه به `https://sandbox.zarinpal.com` می‌روند و `ZARINPAL_MERCHANT_ID` یک UUID دلخواه است.
+
+| Method | Path | توضیح |
+|---|---|---|
+| GET | `/api/v1/wallet` | موجودی و ۲۰ ردیف اخیر |
+| GET | `/api/v1/payment/csrf` | کوکی `csrf-token` و همان مقدار در JSON |
+| POST | `/api/v1/payment/zarinpal` | شروع شارژ؛ هدر `x-csrf-token` لازم است |
+| GET | `/api/v1/payment/callback/zarinpal` | بازگشت زرین‌پال |
+| POST | `/api/v1/payment/zarinpal/reverse` | برگشت شارژ تا ۳۰ دقیقه |
+| POST | `/api/v1/payment/zarinpal/recover` | verify پرداخت‌های جاافتاده |
+
+مبلغ به ریال و حداقل ۱۰۰۰ است. بعد از ثبت‌نام پذیرنده، مرچنت‌آیدی صادرشده را بگذارید و `ZARINPAL_SANDBOX=false` کنید.
+
 ## SMS provider
 
 `SMS_PROVIDER=console` برای توسعه. برای vendor واقعی، `VendorPlaceholderSmsService` را پیاده‌سازی کنید.

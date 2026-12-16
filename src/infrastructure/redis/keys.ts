@@ -12,4 +12,5 @@ export const redisKeys = {
   session: (sessionId: string) => `session:${sessionId}`,
   userSessions: (userId: number) => `user:sessions:${userId}`,
   passwordReset: (sessionId: string) => `auth:reset:${sessionId}`,
+  paymentRate: (bucket: string, subject: string) => `pay:rl:${bucket}:${subject}`,
 };

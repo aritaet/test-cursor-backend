@@ -7,3 +7,13 @@ export function isPendingStatus(status: string = ""): boolean {
 export function isSuccessfulStatus(status: string = ""): boolean {
   return status === "50-successful" || status === "successful";
 }
+
+/** Why: a timed-out void stays open so the same reverse can be completed once. */
+export function isReversePendingStatus(status: string = ""): boolean {
+  return status === "70-reverse_pending" || status === "reverse_pending";
+}
+
+/** Why: a finished void must not debit the ledger a second time. */
+export function isReversedStatus(status: string = ""): boolean {
+  return status === "90-reversed" || status === "reversed";
+}

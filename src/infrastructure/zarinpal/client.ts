@@ -123,7 +123,7 @@ function emptyGatewayResult(networkError: boolean = true): GatewayCallResult {
 function parseGatewayBody(text: string = ""): GatewayCallResult | null {
   let parsed: unknown;
   try {
-    parsed = JSON.parse(text);
+    parsed = JSON.parse(quoteNumericRefId(text));
   } catch {
     return null;
   }
@@ -172,6 +172,11 @@ function readAmount(data: Record<string, unknown> | null): bigint | null {
   const amount = readNumber(data.amount);
   if (amount === null || amount < 0) return null;
   return BigInt(amount);
+}
+
+/** Why: JSON numbers above 2^53 would round ref_id before it is stored. */
+function quoteNumericRefId(text: string = ""): string {
+  return text.replace(/"ref_id"\s*:\s*(\d+)/g, '"ref_id":"$1"');
 }
 
 /** Why: ref_id is stored as text because the column is a string. */

@@ -8,8 +8,9 @@ const secret = "12345678901234567890123456789012";
 describe("signPaymentCallback", () => {
   it("signs attempt id, decimal amount, and salt", () => {
     const sig = signPaymentCallback({ attemptId: 7, amount: BigInt(1500), salt: "salt", secret });
-    const expected = createHmac("sha256", secret).update("7:1500:salt").digest("base64");
+    const expected = createHmac("sha256", secret).update("7:1500:salt").digest("base64url");
     expect(sig).toBe(expected);
+    expect(sig).not.toMatch(/[+/=]/);
     expect(timingSafeEqualText(sig, expected)).toBe(true);
   });
 

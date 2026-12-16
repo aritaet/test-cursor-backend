@@ -2,9 +2,9 @@ import type { Prisma } from "@prisma/client";
 
 import { paymentError } from "@/domain/wallet/errors";
 
-type TeamStore = Pick<Prisma.TransactionClient, "team" | "teamMember">;
+type TeamStore = Pick<Prisma.TransactionClient, "team" | "teamMember" | "$executeRaw">;
 
-/** Why: charging needs exactly one owner wallet unless the caller names the team. */
+/** Why: one owner wallet is selected or created, and concurrent reads must not create two. */
 export async function resolveTeam(
   tx: TeamStore,
   input: { userId?: number; teamId?: number; traceId?: string } = {},
@@ -17,6 +17,7 @@ export async function resolveTeam(
     return input.teamId;
   }
 
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(${userId})`;
   const owned = await tx.teamMember.findMany({
     where: { userId, role: "owner", status: "active", isActive: true },
     orderBy: { id: "asc" },

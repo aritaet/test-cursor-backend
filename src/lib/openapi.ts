@@ -195,7 +195,7 @@ export const openApiSpec = {
           status: {
             type: "string",
             enum: ["reversed", "reverse_pending"],
-            description: "reverse_pending یعنی درگاه جواب نداد و ردیف منفی در دفترکل مانده است",
+            description: "reverse_pending یعنی ردیف منفی ثبت شده و درگاه هنوز تأیید نکرده؛ تکرار همین درخواست دوباره درگاه را صدا می‌زند",
           },
         },
       },
@@ -727,7 +727,7 @@ export const openApiSpec = {
         operationId: "reverseZarinpalCredit",
         summary: "برگشت شارژ موفق تا ۳۰ دقیقه",
         description:
-          "فقط owner تیم، روی ردیف GatewayCredit موفق که reference_id دارد. ردیف اعتبار حذف نمی‌شود؛ یک ردیف Reverse با مبلغ منفی اضافه می‌شود. اگر درگاه جواب ندهد وضعیت reverse_pending می‌ماند. رد درگاه همه‌چیز را برمی‌گرداند.",
+          "فقط owner تیم، روی ردیف GatewayCredit موفق که reference_id دارد. ردیف اعتبار حذف نمی‌شود؛ یک ردیف Reverse با مبلغ منفی اضافه می‌شود. اگر درگاه جواب ندهد وضعیت reverse_pending می‌ماند و تکرار درخواست فقط همان void را تمام می‌کند. رد قطعی درگاه قبل از ثبت، دفترکل را برمی‌گرداند.",
         security: [{ sessionCookie: [], paymentCsrf: [] }],
         requestBody: {
           required: true,

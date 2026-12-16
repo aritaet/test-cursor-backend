@@ -2,7 +2,7 @@ import { createHmac, randomBytes, timingSafeEqual } from "crypto";
 
 /** Why: the callback salt must be unpredictable so a leaked attempt id cannot forge sig. */
 export function createCallbackSalt(): string {
-  return randomBytes(32).toString("base64");
+  return randomBytes(32).toString("base64url");
 }
 
 /** Why: bind the callback to this attempt so a swapped authority cannot credit another row. */
@@ -19,7 +19,7 @@ export function signPaymentCallback(
   const salt = input.salt ?? "";
   const secret = input.secret ?? "";
   const data = `${attemptId}:${amount.toString()}:${salt}`;
-  return createHmac("sha256", secret).update(data).digest("base64");
+  return createHmac("sha256", secret).update(data).digest("base64url");
 }
 
 /** Why: reject mismatched or unequal-length secrets without a byte-wise early exit. */

@@ -39,7 +39,48 @@ export const env = {
   passwordResetFlagTtlSeconds: intEnv("PASSWORD_RESET_FLAG_TTL_SECONDS", 600),
   smsProvider: process.env.SMS_PROVIDER ?? "console",
   smsDevLog: boolEnv("SMS_DEV_LOG", false),
+  zarinpalMerchantId: process.env.ZARINPAL_MERCHANT_ID ?? "",
+  zarinpalSandbox: sandboxFromEnv(),
+  paymentCallbackHmacSecret: process.env.PAYMENT_CALLBACK_HMAC_SECRET ?? "",
+  paymentCallbackBaseUrl: trimTrailingSlash(process.env.PAYMENT_CALLBACK_BASE_URL ?? ""),
+  paymentInitiateRlMax: intEnv("PAYMENT_INITIATE_RL_MAX", 20),
+  paymentInitiateRlWindowSeconds: intEnv("PAYMENT_INITIATE_RL_WINDOW_SECONDS", 3600),
+  paymentCallbackRlMax: intEnv("PAYMENT_CALLBACK_RL_MAX", 60),
+  paymentCallbackRlWindowSeconds: intEnv("PAYMENT_CALLBACK_RL_WINDOW_SECONDS", 60),
+  paymentReverseRlMax: intEnv("PAYMENT_REVERSE_RL_MAX", 10),
+  paymentReverseRlWindowSeconds: intEnv("PAYMENT_REVERSE_RL_WINDOW_SECONDS", 3600),
+  paymentRecoverRlMax: intEnv("PAYMENT_RECOVER_RL_MAX", 10),
+  paymentRecoverRlWindowSeconds: intEnv("PAYMENT_RECOVER_RL_WINDOW_SECONDS", 3600),
 };
+
+/** Why: a trailing slash would duplicate the path separator on the callback URL. */
+function trimTrailingSlash(value: string = ""): string {
+  if (value.endsWith("/")) return value.slice(0, -1);
+  return value;
+}
+
+/** Why: an unset sandbox flag must stay on the test host outside production. */
+function sandboxFromEnv(): boolean {
+  if ((process.env.NODE_ENV ?? "development") === "production") {
+    return process.env.ZARINPAL_SANDBOX === "true";
+  }
+  return process.env.ZARINPAL_SANDBOX !== "false";
+}
+
+/** Why: production must not boot when the gateway host or callback secret is ambiguous. */
+function assertProductionPaymentEnv(): void {
+  if ((process.env.NODE_ENV ?? "development") !== "production") return;
+  const sandbox = process.env.ZARINPAL_SANDBOX;
+  const sandboxSet = sandbox === "true" || sandbox === "false";
+  const merchantReady = (process.env.ZARINPAL_MERCHANT_ID ?? "").length > 0;
+  const secretReady = (process.env.PAYMENT_CALLBACK_HMAC_SECRET ?? "").length >= 32;
+  const baseReady = (process.env.PAYMENT_CALLBACK_BASE_URL ?? "").length > 0;
+  if (!sandboxSet || !merchantReady || !secretReady || !baseReady) {
+    throw new Error("Production payment environment is incomplete");
+  }
+}
+
+assertProductionPaymentEnv();
 
 export function isProduction(): boolean {
   return env.nodeEnv === "production";

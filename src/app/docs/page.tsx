@@ -1,8 +1,8 @@
 import { SwaggerClient } from "@/app/docs/swagger-client";
 
 export const metadata = {
-  title: "مستندات API احراز هویت",
-  description: "Swagger برای APIهای ورود با شماره موبایل",
+  title: "مستندات API",
+  description: "Swagger برای احراز هویت و کیف‌پول زرین‌پال",
 };
 
 export default function DocsPage() {
@@ -10,10 +10,10 @@ export default function DocsPage() {
     <main className="min-h-screen bg-white" dir="rtl" lang="fa">
       <div className="border-b px-6 py-4">
         <h1 className="text-xl font-semibold text-zinc-900">
-          API احراز هویت با شماره موبایل
+          API احراز هویت و کیف‌پول
         </h1>
         <p className="text-sm text-zinc-600">
-          مشخصات خام OpenAPI:{" "}
+          برای Try it out اول وارد شوید تا کوکی نشست فرستاده شود، بعد توکن CSRF را از Authorize بگذارید. مشخصات خام:{" "}
           <a className="underline" href="/api/openapi">
             /api/openapi
           </a>

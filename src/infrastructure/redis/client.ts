@@ -7,10 +7,14 @@ const globalForRedis = globalThis as unknown as { redis?: Redis };
 /** Why: one shared Redis connection keeps Lua atomicity and rate limits consistent. */
 export function getRedis(): Redis {
   if (!globalForRedis.redis) {
-    globalForRedis.redis = new Redis(env.redisUrl, {
+    const redis = new Redis(env.redisUrl, {
       maxRetriesPerRequest: 3,
       lazyConnect: true,
+      retryStrategy: (times) => Math.min(times * 200, 2000),
     });
+    // Why: without a listener, a down Redis floods the process with unhandled error events.
+    redis.on("error", () => {});
+    globalForRedis.redis = redis;
   }
   return globalForRedis.redis;
 }

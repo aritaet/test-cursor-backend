@@ -23,7 +23,7 @@ type VerifyOtpInput = {
 
 type VerifyOtpResult = {
   sessionId: string;
-  userId: string;
+  userId: number;
   hasPassword: boolean;
   isNewUser: boolean;
 };

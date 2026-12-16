@@ -5,7 +5,7 @@ import { maskPhoneNumber } from "@/shared/phone";
 type AuditInput = {
   type: AuthEventType;
   phoneNumber?: string;
-  userId?: string | null;
+  userId?: number | null;
   ip?: string;
   userAgent?: string;
 };

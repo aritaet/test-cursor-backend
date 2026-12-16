@@ -1,6 +1,6 @@
 -- CreateTable
 CREATE TABLE "users" (
-    "id" TEXT NOT NULL,
+    "id" SERIAL NOT NULL,
     "phone_number" TEXT NOT NULL,
     "name" TEXT,
     "password_hash" TEXT,
@@ -14,8 +14,8 @@ CREATE TABLE "users" (
 
 -- CreateTable
 CREATE TABLE "auth_events" (
-    "id" TEXT NOT NULL,
-    "user_id" TEXT,
+    "id" SERIAL NOT NULL,
+    "user_id" INTEGER,
     "masked_phone" TEXT NOT NULL,
     "type" TEXT NOT NULL,
     "ip" TEXT,

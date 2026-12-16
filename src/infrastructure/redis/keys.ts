@@ -10,6 +10,7 @@ export const redisKeys = {
   loginFail: (phone: string) => `login:fail:${phone}`,
   loginRlIp: (ip: string) => `login:rl:ip:${ip}`,
   session: (sessionId: string) => `session:${sessionId}`,
-  userSessions: (userId: string) => `user:sessions:${userId}`,
+  userSessions: (userId: number) => `user:sessions:${userId}`,
   passwordReset: (sessionId: string) => `auth:reset:${sessionId}`,
+  paymentRate: (bucket: string, subject: string) => `pay:rl:${bucket}:${subject}`,
 };
